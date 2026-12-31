@@ -14,10 +14,11 @@ and decided on scope and publication. The owner did not check the mathematics or
 - Reviews were run as separate instances of:
   - Claude Opus 5.5, Claude Fable 5.1 and Claude Sonnet 5 (Anthropic);
   - gpt-6-astra (OpenAI, via the Codex CLI).
-- The commits carry a `Co-Authored-By: Claude Opus 5.5` trailer.
+- The commits carry a `Co-Authored-By: Claude Opus 5.5` trailer (`Claude Opus 5.6` from December 2026).
 
-**Reviews.** Every component except the first-principles check (`firstprinciples/`, itself a check) was reviewed by at
-least one model instance that did not write it.
+**Reviews.** Every component except two was reviewed by at least one model instance that did not write it. The exceptions
+are themselves checks: the first-principles check (`firstprinciples/`) and the check of Fischetti's degree 6 certificate
+(`related/fischetti_d6/`, written by Claude Opus 5.6).
 
 | Component | Reviews |
 |---|---|

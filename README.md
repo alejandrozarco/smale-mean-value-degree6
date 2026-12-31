@@ -193,6 +193,30 @@ Further checks:
 - v3 is intended for $`d = 7`$ and is not needed for the $`d = 6`$ result above. The $`d = 6`$ and $`d = 5`$ runs with v3 are
   a second cover with a different model; v3 shares most of its code with v2.
 
+## Degree 6: a sum-of-squares certificate by Fischetti
+
+M. Fischetti (doi:10.5281/zenodo.24988335, December 2026) gives a different and much shorter certificate for $`5/6`$ in degree 6.
+It is one exact identity: a positively weighted sum of the $`25/36 - \lvert S_j\rvert^2`$ equals a sum of squares with integer
+coefficients. It also gives uniqueness, which this repository does not claim: equality holds only for $`z + a_6 z^6`$. Its author labels it an
+unverified AI-generated preprint.
+
+We checked the certificate with separate code, `related/fischetti_d6/check_d6_sos.py`, in exact arithmetic. The code uses the
+data of the published verifier, but does not run it. It derives $`S_j`$ from $`P`$ and finds:
+- all 30 Gram matrices are positive definite (exact leading minors);
+- the identity holds in all 44 100 coefficients;
+- the forms needed for uniqueness lie in the span of the squares;
+- five deliberately altered inputs are all rejected.
+
+With the short deduction in that preprint, this gives the sharp bound and uniqueness in degree 6 without the
+branch-and-bound computation described here. The checker was written by an AI model and has not been reviewed. We did not check
+the preprint's Lean files.
+
+```sh
+# verify_smale_d6_sos.py: from the Zenodo record above (sha256 b277bd95a1edbfea67315abf0f18c6dd0acd7f07ba2adb55697fe17805ec3648)
+python3 related/fischetti_d6/extract.py verify_smale_d6_sos.py      # writes cert.json; does not execute the script
+for part in A B C; do python3 related/fischetti_d6/check_d6_sos.py cert.json $part; done    # a few minutes; python-flint
+```
+
 ## Degree 7
 
 Status: a computer-checked warrant for the sharp constant $`6/7`$, of the same kind as for $`d = 6`$; the note at the top
@@ -200,11 +224,13 @@ applies. The branch-and-bound computation is complete, and so is its independent
 of every one of the 786 432 tasks passed, with each result bound to its inputs. No human has checked the reduction or
 the checker.
 
-Context: Jatar and Ng (arXiv:2610.21472) give polynomials of arbitrarily large degree with $`S(P) \gt  1.1018`$, and
-Adamczewski and Colbrook (arXiv:2610.36158) give polynomials with $`S(P) \gt  1`$ in every sufficiently large degree; neither
-has been independently verified here. If they hold, the sharp value $`(d-1)/d`$ fails in infinitely many degrees, and by the
-second paper in every sufficiently large degree. In which degree it first fails is open; exact values in small degrees
-bound it from below.
+Context (results of others, not verified here). Let $`K(d)`$ be the supremum of $`F`$ in degree $`d`$. Jatar and Ng
+(arXiv:2610.21472) give polynomials of arbitrarily large degree with $`F \gt  1.1018`$, and Adamczewski and Colbrook
+(arXiv:2610.36158) give polynomials with $`F \gt  1`$ in every sufficiently large degree. Goel (arXiv:2611.17373) states that
+$`K(d) \to 4`$. Charalambides (doi:10.5281/zenodo.24583653) states that $`K(d) \gt  1`$ for every $`d \ge 1231`$, and gives the upper
+bounds $`K(6) \le 17/20`$, $`K(7) \le 19/20`$ and $`K(8), K(9) \le 1`$, which are weaker than the sharp values in degrees 6 and 7 and
+consistent with them. If these results hold, the sharp value $`(d-1)/d`$ fails in every degree $`d \ge 1231`$. In which degree it
+first fails is open; exact values in small degrees bound it from below.
 
 The run used `c/smale_bb_v3.c` with exclusion radius $`1/20`$ on a grid with $`s = 4`$ (configuration hash
 `99d28276d6254bda`). It was split by task id over three machines, labelled A, B and C. `c/run_tree_v3.c` writes the
@@ -367,6 +393,7 @@ the radius that the excluded balls map into.
 | `c/arbcheck/arbcheck2.c`, `SPEC_W.md`, `README2.md` | the arb checker with the w-form |
 | `runs/d5_v3/`, `runs/d6_v3/`, `runs/d*_v3_arbcheck2/` | v3 run records and their arb checks |
 | `firstprinciples/` | independent first-principles check of the formulas, symmetries, equality points and hand-over (exact), and of the trees against $`V_i`$ computed from $`P`$ (sampling) |
+| `related/fischetti_d6/` | exact check of Fischetti's degree 6 sum-of-squares certificate: data extraction, checker, log |
 | `c/run_tree_v3.c`, `c/verify_chunks.py`, `c/cover_check2.py`, `c/fpenv_probe.c`, `runs/d7/` | $`d = 7`$: run driver writing the tree, input-bound chunk verification, cover check, floating-point probe, merged run records, receipts of the re-check (`runs/d7/verify/`) |
 | `c/regress/nc_verify_chain.sh`, `c/regress/nc_tools.py`, `runs/regress_v3/` | negative controls of the verification chain and their log |
 | `local2/` | a second local certificate, implemented from its specification (`SPEC.md`) only: statement, method, code, run logs. The code also runs for $`d = 5`$ and $`d = 7`$ (`run_d5_T1_19.log`, `run_d7.sh`); for $`d = 7`$ it is a component of a possible later computation, not a result for $`d = 7`$ |
@@ -475,6 +502,11 @@ The local certificate assumes the correctness of arb (python-flint).
 - A. Jatar, T. W. Ng, Smale's mean value constant and admissible univalent Blaschke pairs, arXiv:2610.21472 (2026).
 - T. Adamczewski, M. J. Colbrook, From boundary geometry to counterexamples in Smale's mean value problem,
   arXiv:2610.36158 (2026).
+- D. Goel, Smale's mean value constant (1981) equals 4, arXiv:2611.17373 (2026).
+- S. Charalambides, Sharp two-sided bounds on the first counterexample degree to Smale's mean value conjecture: proof for
+  degrees up to 9 and explicit constructions for all degrees ≥ 1,231, Zenodo, 2026, doi:10.5281/zenodo.24583653.
+- M. Fischetti, A proof of Smale's mean value conjecture and extremal uniqueness for degree-six polynomials, Zenodo, 2026,
+  doi:10.5281/zenodo.24988335.
 - I. M. Gelfand, M. M. Kapranov, A. V. Zelevinsky, Discriminants, resultants, and multidimensional determinants,
   Birkhäuser, 1994.
 - M. Forsberg, M. Passare, A. Tsikh, Laurent determinants and arrangements of hyperplane amoebas, Adv. Math. 151

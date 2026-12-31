@@ -1,0 +1,15 @@
+[A   0.1s] W_1: positive SOS terms + anchor, S4-invariant, monomials 225
+[A   0.1s] L_G digits 158 blocks 30 rows 690
+[A  43.4s] identity (7): mismatching coefficients 0 | nonzero left/right 31090 31090 of 44100
+[A  86.8s] control 25/36 -> 24/36: mismatches 1125
+[A 133.9s] control one Gram entry +1: mismatches 8120
+[A 182.3s] control one basis entry +1: mismatches 9355
+[A 232.2s] control one weight +1: mismatches 31090
+[A 232.2s] PART A: ALL CHECKS PASS
+[B   0.8s] (6,0) span rank 186 of 210; contains g1..g4: [True, True, True, True]
+[B  22.0s] Gram blocks positive definite (exact leading minors): 30 of 30
+[B  22.0s] control negated diagonal: PD test says False
+[B  22.0s] PART B: ALL CHECKS PASS
+[C   5.8s] point [(-1, 3), (5, 1), (2, 3), (-5, 5), (-1, 2)] both sides equal: True min|S_j| = 0.1841
+[C  11.3s] point [(-3, 1), (-5, 3), (0, 5), (3, 5), (-2, 3)] both sides equal: True min|S_j| = 0.1643
+[C  11.3s] PART C: ALL CHECKS PASS
